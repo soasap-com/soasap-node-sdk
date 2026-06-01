@@ -1,0 +1,58 @@
+{
+  "name": "@soasap-com/node-sdk",
+  "publishConfig": {
+    "access": "public"
+  },
+  "version": "1.0.3",
+  "description": "Ultra-fast feature flags SDK for Node.js with O(1) sync reads, real-time SSE updates, and resilient persistent disk cache.",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "feature-flags",
+    "remote-config",
+    "sse",
+    "feature-management",
+    "soasap"
+  ],
+  "author": "SOASAP",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/soasap-com/soasap-node-sdk.git"
+  },
+  "homepage": "https://soasap.com",
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "tsup": "^8.5.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.1"
+  }
+}
